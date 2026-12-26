@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.13.0
+
+- 2026-12-26 (b2c3328): feat(creator): show and share created QR codes
+
 ## SemVer v0.12.0
 
-- 2026-12-26 (c148292): feat(creator): add creator state handling
+- 2026-12-26 (485cd86): feat(creator): add creator state handling
 
 ## SemVer v0.11.0
 

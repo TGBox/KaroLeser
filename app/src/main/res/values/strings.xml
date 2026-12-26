@@ -26,4 +26,12 @@
     <string name="action_share">Teilen</string>
     <string name="copied">Kopiert</string>
     <string name="no_app_found">Dafür ist keine passende App installiert.</string>
+
+    <string name="create_title">QR-Code erstellen</string>
+    <string name="create_input_label">Text oder Link</string>
+    <string name="create_too_long">Der Text ist zu lang für einen QR-Code.</string>
+    <string name="create_code_description">Erstellter QR-Code</string>
+    <string name="create_share">Als Bild teilen</string>
+    <string name="create_share_failed">Das Bild konnte nicht gespeichert werden.</string>
+    <string name="back">Zurück</string>
 </resources>
