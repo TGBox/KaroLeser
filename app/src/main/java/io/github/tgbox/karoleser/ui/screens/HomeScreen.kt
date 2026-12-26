@@ -1,4 +1,4 @@
-package com.example.karoleser.ui.screens
+package io.github.tgbox.karoleser.ui.screens
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -30,9 +30,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.example.karoleser.R
-import com.example.karoleser.ui.MainUiState
-import com.example.karoleser.ui.theme.KaroLeserTheme
+import io.github.tgbox.karoleser.R
+import io.github.tgbox.karoleser.ui.MainUiState
+import io.github.tgbox.karoleser.ui.theme.KaroLeserTheme
 
 /**
  * Primary home screen presenting interactive counter and repository entries.

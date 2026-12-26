@@ -2,7 +2,8 @@
 
 ## SemVer v0.1.0
 
-- 2026-12-26 (537dcf7): build: target Android 16 and update toolchain
+- 2026-12-26 (d568454): refactor: rename application id to io.github.tgbox.karoleser
+- 2026-12-26 (b596738): build: target Android 16 and update toolchain
 - 2026-12-26 (86c63ee): initial commit
 
 ## Unreleased

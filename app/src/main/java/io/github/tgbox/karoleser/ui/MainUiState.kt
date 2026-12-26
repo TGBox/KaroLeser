@@ -1,4 +1,4 @@
-package com.example.karoleser.ui
+package io.github.tgbox.karoleser.ui
 
 /**
  * Immutable UI state exposed by [MainViewModel].

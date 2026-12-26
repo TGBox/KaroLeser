@@ -1,4 +1,4 @@
-package com.example.karoleser.ui.navigation
+package io.github.tgbox.karoleser.ui.navigation
 
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.compose.runtime.Composable
@@ -7,9 +7,9 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import com.example.karoleser.ui.screens.DetailScreen
-import com.example.karoleser.ui.screens.HomeScreen
-import com.example.karoleser.ui.MainViewModel
+import io.github.tgbox.karoleser.ui.screens.DetailScreen
+import io.github.tgbox.karoleser.ui.screens.HomeScreen
+import io.github.tgbox.karoleser.ui.MainViewModel
 
 private object AppRoutes {
     const val HOME = "home"

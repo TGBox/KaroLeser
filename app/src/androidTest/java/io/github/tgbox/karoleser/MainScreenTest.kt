@@ -1,12 +1,12 @@
-package com.example.karoleser
+package io.github.tgbox.karoleser
 
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
-import com.example.karoleser.ui.MainUiState
-import com.example.karoleser.ui.screens.HomeScreen
-import com.example.karoleser.ui.theme.KaroLeserTheme
+import io.github.tgbox.karoleser.ui.MainUiState
+import io.github.tgbox.karoleser.ui.screens.HomeScreen
+import io.github.tgbox.karoleser.ui.theme.KaroLeserTheme
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test

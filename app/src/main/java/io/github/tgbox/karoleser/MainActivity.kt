@@ -1,11 +1,11 @@
-package com.example.karoleser
+package io.github.tgbox.karoleser
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import com.example.karoleser.ui.navigation.AppNavHost
-import com.example.karoleser.ui.theme.KaroLeserTheme
+import io.github.tgbox.karoleser.ui.navigation.AppNavHost
+import io.github.tgbox.karoleser.ui.theme.KaroLeserTheme
 import dagger.hilt.android.AndroidEntryPoint
 
 /**

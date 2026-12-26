@@ -1,7 +1,7 @@
-package com.example.karoleser.di
+package io.github.tgbox.karoleser.di
 
-import com.example.karoleser.data.repository.DefaultSampleRepository
-import com.example.karoleser.data.repository.SampleRepository
+import io.github.tgbox.karoleser.data.repository.DefaultSampleRepository
+import io.github.tgbox.karoleser.data.repository.SampleRepository
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn

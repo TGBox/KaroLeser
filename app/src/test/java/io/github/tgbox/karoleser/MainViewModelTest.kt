@@ -1,7 +1,7 @@
-package com.example.karoleser
+package io.github.tgbox.karoleser
 
-import com.example.karoleser.data.repository.SampleRepository
-import com.example.karoleser.ui.MainViewModel
+import io.github.tgbox.karoleser.data.repository.SampleRepository
+import io.github.tgbox.karoleser.ui.MainViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.StandardTestDispatcher

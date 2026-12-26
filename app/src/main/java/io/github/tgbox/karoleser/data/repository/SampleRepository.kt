@@ -1,4 +1,4 @@
-package com.example.karoleser.data.repository
+package io.github.tgbox.karoleser.data.repository
 
 import javax.inject.Inject
 import javax.inject.Singleton

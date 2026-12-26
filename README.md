@@ -4,7 +4,7 @@ Eine Android App um QR-Codes zu lesen und zu erstellen.
 
 ## Übersicht & Konfiguration
 
-- **Application-ID / Package:** `com.example.karoleser`
+- **Application-ID / Package:** `io.github.tgbox.karoleser`
 - **Architektur:** `navigation_mvvm` (MVVM + `StateFlow`)
 - **Min SDK:** API 26 | **Target / Compile SDK:** API 36
 - **Dependency Injection:** `hilt`
@@ -21,14 +21,14 @@ KaroLeser/
 │   └── src/
 │       ├── main/
 │       │   ├── AndroidManifest.xml
-│       │   ├── java/com/example/karoleser/
+│       │   ├── java/io/github/tgbox/karoleser/
 │       │   │   ├── MainActivity.kt
 │       │   │   ├── data/repository/SampleRepository.kt
 │       │   │   ├── di/AppModule.kt
 │       │   │   └── ui/ (MainViewModel, MainUiState, screens/, theme/, navigation/)
 │       │   └── res/
-│       ├── test/java/com/example/karoleser/MainViewModelTest.kt
-│       └── androidTest/java/com/example/karoleser/MainScreenTest.kt
+│       ├── test/java/io/github/tgbox/karoleser/MainViewModelTest.kt
+│       └── androidTest/java/io/github/tgbox/karoleser/MainScreenTest.kt
 ├── gradle/
 │   ├── libs.versions.toml
 │   └── wrapper/gradle-wrapper.properties

@@ -1,4 +1,4 @@
-package com.example.karoleser.ui.theme
+package io.github.tgbox.karoleser.ui.theme
 
 import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme
