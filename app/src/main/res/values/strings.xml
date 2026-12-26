@@ -10,4 +10,17 @@
     <string name="scan_hint">Richte die Kamera auf einen QR-Code</string>
     <string name="torch">Taschenlampe</string>
     <string name="camera_error">Die Kamera lässt sich nicht starten. Schließe andere Apps, die sie verwenden, und öffne KaroLeser erneut.</string>
+
+    <string name="result_title_link">Link</string>
+    <string name="result_title_email">E-Mail</string>
+    <string name="result_title_phone">Telefonnummer</string>
+    <string name="result_title_text">Text</string>
+    <string name="result_link_target">Führt zu %1$s</string>
+    <string name="action_open_link">Link öffnen</string>
+    <string name="action_write_email">E-Mail schreiben</string>
+    <string name="action_dial">Nummer wählen</string>
+    <string name="action_copy">Kopieren</string>
+    <string name="action_share">Teilen</string>
+    <string name="copied">Kopiert</string>
+    <string name="no_app_found">Dafür ist keine passende App installiert.</string>
 </resources>

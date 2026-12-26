@@ -11,12 +11,15 @@ import androidx.activity.compose.LocalActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import androidx.hilt.navigation.compose.hiltViewModel
@@ -83,6 +86,18 @@ private fun ScannerContent(viewModel: ScannerViewModel) {
             onCodeScanned = { viewModel.onCodeScanned(it, SystemClock.elapsedRealtime()) },
             onCameraError = viewModel::onCameraError,
             modifier = cameraModifier,
+        )
+    }
+
+    uiState.result?.let { result ->
+        val haptics = LocalHapticFeedback.current
+        LaunchedEffect(result) { haptics.performHapticFeedback(HapticFeedbackType.LongPress) }
+        ScanResultSheet(
+            result = result,
+            onOpen = { context.openScanResult(result) },
+            onCopy = { context.copyToClipboard(result.text) },
+            onShare = { context.shareText(result.text) },
+            onDismiss = { viewModel.onResultDismissed(SystemClock.elapsedRealtime()) },
         )
     }
 }

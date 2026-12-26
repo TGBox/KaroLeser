@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.7.0
+
+- 2026-12-26 (c6e8bca): feat(result): show, open, copy and share scanned content
+
 ## SemVer v0.6.0
 
-- 2026-12-26 (a248bab): feat(scanner): scan with live camera view and torch
+- 2026-12-26 (8552019): feat(scanner): scan with live camera view and torch
 
 ## SemVer v0.5.0
 
