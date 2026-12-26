@@ -1,6 +1,16 @@
 # KaroLeser
 
-Eine Android App um QR-Codes zu lesen und zu erstellen.
+Ein werbefreier, einfach zu bedienender QR-Code-Scanner für Android.
+
+## Funktionen
+
+- Startet direkt mit der Kamera und erkennt QR-Codes automatisch, auch ohne Internet
+- Zeigt den vollständigen Inhalt an und bei Links, zu welcher Seite sie wirklich führen, bevor etwas geöffnet wird
+- Inhalte öffnen, kopieren oder teilen
+- Taschenlampe, Zoom per Fingergeste
+- Keine Werbung, kein Tracking, keine Internetberechtigung
+
+Geplant: QR-Codes aus Bildern lesen und einfache QR-Codes erstellen.
 
 ## Übersicht & Konfiguration
 
@@ -10,8 +20,10 @@ Eine Android App um QR-Codes zu lesen und zu erstellen.
 - **Dependency Injection:** `hilt`
 - **Lokale Datenbank (Room):** Deaktiviert
 - **Networking (Retrofit + Serialization):** Deaktiviert
+- **Kamera & Erkennung:** CameraX und ZXing-C++ (läuft vollständig auf dem Gerät)
 - **Tests:** Unit- & Compose UI-Tests
 - **Autor:** Daniel Rösch (daniel.roesch91@gmail.com)
+
 ## Projektstruktur
 
 ```text
@@ -23,12 +35,11 @@ KaroLeser/
 │       │   ├── AndroidManifest.xml
 │       │   ├── java/io/github/tgbox/karoleser/
 │       │   │   ├── MainActivity.kt
-│       │   │   ├── data/repository/SampleRepository.kt
-│       │   │   ├── di/AppModule.kt
-│       │   │   └── ui/ (MainViewModel, MainUiState, screens/, theme/, navigation/)
+│       │   │   ├── scanner/ (QR-Erkennung und Einordnung der Inhalte)
+│       │   │   └── ui/ (scanner/, navigation/, theme/)
 │       │   └── res/
-│       ├── test/java/io/github/tgbox/karoleser/MainViewModelTest.kt
-│       └── androidTest/java/io/github/tgbox/karoleser/MainScreenTest.kt
+│       ├── test/ (Unit-Tests)
+│       └── androidTest/ (Erkennungs- und Oberflächentests)
 ├── gradle/
 │   ├── libs.versions.toml
 │   └── wrapper/gradle-wrapper.properties
