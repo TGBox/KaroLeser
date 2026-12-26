@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.3.0
+
+- 2026-12-26 (fe212dc): feat(scanner): add scanner state handling
+
 ## SemVer v0.2.0
 
-- 2026-12-26 (39933bd): feat(scanner): classify scanned content safely
+- 2026-12-26 (19a7c74): feat(scanner): classify scanned content safely
 
 ## SemVer v0.1.0
 
