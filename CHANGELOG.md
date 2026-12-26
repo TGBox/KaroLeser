@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.6.0
+
+- 2026-12-26 (a248bab): feat(scanner): scan with live camera view and torch
+
 ## SemVer v0.5.0
 
-- 2026-12-26 (a7a8192): feat(scanner): explain and request the camera permission
+- 2026-12-26 (a1b3aac): feat(scanner): explain and request the camera permission
 
 ## SemVer v0.4.0
 

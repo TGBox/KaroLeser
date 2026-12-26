@@ -6,4 +6,8 @@
     <string name="permission_text_settings">Die Kamera ist für KaroLeser gesperrt. Öffne die Einstellungen und erlaube unter „Berechtigungen“ den Zugriff auf die Kamera.</string>
     <string name="permission_allow">Kamera erlauben</string>
     <string name="permission_open_settings">Einstellungen öffnen</string>
+
+    <string name="scan_hint">Richte die Kamera auf einen QR-Code</string>
+    <string name="torch">Taschenlampe</string>
+    <string name="camera_error">Die Kamera lässt sich nicht starten. Schließe andere Apps, die sie verwenden, und öffne KaroLeser erneut.</string>
 </resources>

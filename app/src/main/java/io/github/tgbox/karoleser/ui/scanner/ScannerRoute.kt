@@ -5,6 +5,7 @@ import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.Uri
+import android.os.SystemClock
 import android.provider.Settings
 import androidx.activity.compose.LocalActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -18,13 +19,16 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
+import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.LifecycleResumeEffect
+import androidx.lifecycle.compose.LifecycleStartEffect
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 
 /**
- * Connects the scanner UI to the camera permission.
+ * Connects the scanner UI to its ViewModel, the camera and the camera permission.
  */
 @Composable
-fun ScannerRoute() {
+fun ScannerRoute(viewModel: ScannerViewModel = hiltViewModel()) {
     val context = LocalContext.current
     val activity = LocalActivity.current
     var hasPermission by remember { mutableStateOf(context.hasCameraPermission()) }
@@ -45,12 +49,40 @@ fun ScannerRoute() {
     }
 
     if (hasPermission) {
-        ScannerScreen()
+        ScannerContent(viewModel)
     } else {
         CameraPermissionScreen(
             mustUseSettings = mustUseSettings,
             onRequestPermission = { permissionLauncher.launch(Manifest.permission.CAMERA) },
             onOpenSettings = { context.openAppSettings() },
+        )
+    }
+}
+
+@Composable
+private fun ScannerContent(viewModel: ScannerViewModel) {
+    val context = LocalContext.current
+    val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    val hasTorch = remember {
+        context.packageManager.hasSystemFeature(PackageManager.FEATURE_CAMERA_FLASH)
+    }
+
+    // The system turns the torch off together with the camera.
+    LifecycleStartEffect(Unit) {
+        onStopOrDispose { viewModel.onTorchChange(false) }
+    }
+
+    ScannerScreen(
+        uiState = uiState,
+        hasTorch = hasTorch,
+        onTorchChange = viewModel::onTorchChange,
+    ) { cameraModifier ->
+        CameraPreview(
+            isScanning = uiState.result == null,
+            isTorchOn = uiState.isTorchOn,
+            onCodeScanned = { viewModel.onCodeScanned(it, SystemClock.elapsedRealtime()) },
+            onCameraError = viewModel::onCameraError,
+            modifier = cameraModifier,
         )
     }
 }
