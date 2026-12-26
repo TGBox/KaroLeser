@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.5.0
+
+- 2026-12-26 (a7a8192): feat(scanner): explain and request the camera permission
+
 ## SemVer v0.4.0
 
-- 2026-12-26 (5d950e4): feat(scanner): decode QR codes offline with ZXing-C++
+- 2026-12-26 (9e5cc50): feat(scanner): decode QR codes offline with ZXing-C++
 
 ## SemVer v0.3.0
 

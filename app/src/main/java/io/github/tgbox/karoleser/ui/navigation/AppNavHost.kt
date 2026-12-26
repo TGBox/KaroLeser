@@ -4,7 +4,7 @@ import androidx.compose.runtime.Composable
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import io.github.tgbox.karoleser.ui.scanner.ScannerScreen
+import io.github.tgbox.karoleser.ui.scanner.ScannerRoute
 
 private object AppRoutes {
     const val SCANNER = "scanner"
@@ -20,7 +20,7 @@ fun AppNavHost() {
         startDestination = AppRoutes.SCANNER,
     ) {
         composable(AppRoutes.SCANNER) {
-            ScannerScreen()
+            ScannerRoute()
         }
     }
 }

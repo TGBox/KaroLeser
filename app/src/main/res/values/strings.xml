@@ -1,3 +1,9 @@
 <resources>
     <string name="app_name">KaroLeser</string>
+
+    <string name="permission_title">Kamera freigeben</string>
+    <string name="permission_text">KaroLeser braucht die Kamera, um QR-Codes zu lesen. Die Bilder werden nur auf deinem Gerät ausgewertet und nicht gespeichert.</string>
+    <string name="permission_text_settings">Die Kamera ist für KaroLeser gesperrt. Öffne die Einstellungen und erlaube unter „Berechtigungen“ den Zugriff auf die Kamera.</string>
+    <string name="permission_allow">Kamera erlauben</string>
+    <string name="permission_open_settings">Einstellungen öffnen</string>
 </resources>
