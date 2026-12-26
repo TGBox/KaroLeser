@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.12.0
+
+- 2026-12-26 (c148292): feat(creator): add creator state handling
+
 ## SemVer v0.11.0
 
-- 2026-12-26 (8a79d9b): feat(creator): generate QR codes from text
+- 2026-12-26 (6788c17): feat(creator): generate QR codes from text
 
 ## SemVer v0.10.0
 
