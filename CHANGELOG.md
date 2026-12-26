@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.11.0
+
+- 2026-12-26 (8a79d9b): feat(creator): generate QR codes from text
+
 ## SemVer v0.10.0
 
-- 2026-12-26 (1d55111): feat(scanner): pick an image to scan from the camera view
+- 2026-12-26 (97df6bd): feat(scanner): pick an image to scan from the camera view
 
 ## SemVer v0.9.0
 
