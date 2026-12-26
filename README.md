@@ -12,6 +12,10 @@ Ein werbefreier, einfach zu bedienender QR-Code-Scanner für Android.
 - Taschenlampe, Zoom per Fingergeste
 - Keine Werbung, kein Tracking, keine Internetberechtigung
 
+## Installation
+
+Die aktuelle APK gibt es unter [Releases](https://github.com/TGBox/KaroLeser/releases). Datei auf dem Handy öffnen und die Installation aus dieser Quelle erlauben.
+
 ## Übersicht & Konfiguration
 
 - **Application-ID / Package:** `io.github.tgbox.karoleser`
@@ -74,3 +78,10 @@ KaroLeser/
    ```
 
    *(Ohne erzeugten Wrapper kann direkt `gradle <task>` verwendet werden, sofern Gradle im `PATH` liegt.)*
+
+## Release veröffentlichen
+
+1. `versionName` und `versionCode` in `app/build.gradle.kts` erhöhen und nach `main` mergen.
+2. Auf GitHub unter **Actions > Release** den Workflow mit **Run workflow** auf `main` starten.
+
+Der Workflow testet die App, baut eine signierte APK und legt Tag und Release an. Er braucht die Repository-Secrets `KEYSTORE_BASE64` und `KEYSTORE_PASSWORD`. Der Signierschlüssel selbst gehört nie ins Repository. Geht er verloren, lassen sich installierte Apps nicht mehr aktualisieren, deshalb unbedingt sichern.
