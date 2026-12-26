@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v1.0.0
+
+- 2026-12-26 (ca75171): chore(release): prepare version 1.0.0
+
 ## SemVer v0.14.0
 
-- 2026-12-26 (1c4c290): docs: explain installation and releases
+- 2026-12-26 (cfd5707): docs: explain installation and releases
 - 2026-12-26 (e9cb5c9): ci: add release workflow with signed APK
 - 2026-12-26 (933db9e): build: sign release builds with a key from the environment
 - 2026-12-26 (7dacf91): Merge pull request #2 from TGBox/feature/create-qr-code
