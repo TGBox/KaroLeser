@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.8.0
+
+- 2026-12-26 (7d376cc): feat(scanner): read QR codes from image files
+
 ## SemVer v0.7.1
 
-- 2026-12-26 (7dce07e): fix(ui): keep system bar icons readable behind the result sheet
+- 2026-12-26 (90249dd): fix(ui): keep system bar icons readable behind the result sheet
 
 ## SemVer v0.7.0
 
