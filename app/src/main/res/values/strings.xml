@@ -1,0 +1,37 @@
+<resources>
+    <string name="app_name">KaroLeser</string>
+
+    <string name="permission_title">Kamera freigeben</string>
+    <string name="permission_text">KaroLeser braucht die Kamera, um QR-Codes zu lesen. Die Bilder werden nur auf deinem Gerät ausgewertet und nicht gespeichert.</string>
+    <string name="permission_text_settings">Die Kamera ist für KaroLeser gesperrt. Öffne die Einstellungen und erlaube unter „Berechtigungen“ den Zugriff auf die Kamera.</string>
+    <string name="permission_allow">Kamera erlauben</string>
+    <string name="permission_open_settings">Einstellungen öffnen</string>
+
+    <string name="scan_hint">Richte die Kamera auf einen QR-Code</string>
+    <string name="torch">Taschenlampe</string>
+    <string name="pick_image">QR-Code aus Bild lesen</string>
+    <string name="image_without_code">In diesem Bild wurde kein QR-Code gefunden.</string>
+    <string name="image_not_readable">Dieses Bild lässt sich nicht öffnen.</string>
+    <string name="camera_error">Die Kamera lässt sich nicht starten. Schließe andere Apps, die sie verwenden, und öffne KaroLeser erneut.</string>
+
+    <string name="result_title_link">Link</string>
+    <string name="result_title_email">E-Mail</string>
+    <string name="result_title_phone">Telefonnummer</string>
+    <string name="result_title_text">Text</string>
+    <string name="result_link_target">Führt zu %1$s</string>
+    <string name="action_open_link">Link öffnen</string>
+    <string name="action_write_email">E-Mail schreiben</string>
+    <string name="action_dial">Nummer wählen</string>
+    <string name="action_copy">Kopieren</string>
+    <string name="action_share">Teilen</string>
+    <string name="copied">Kopiert</string>
+    <string name="no_app_found">Dafür ist keine passende App installiert.</string>
+
+    <string name="create_title">QR-Code erstellen</string>
+    <string name="create_input_label">Text oder Link</string>
+    <string name="create_too_long">Der Text ist zu lang für einen QR-Code.</string>
+    <string name="create_code_description">Erstellter QR-Code</string>
+    <string name="create_share">Als Bild teilen</string>
+    <string name="create_share_failed">Das Bild konnte nicht gespeichert werden.</string>
+    <string name="back">Zurück</string>
+</resources>

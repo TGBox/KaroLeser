@@ -1,0 +1,15 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Three QR finder patterns -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:fillType="evenOdd"
+        android:pathData="M33,33h18v18h-18z M36.5,36.5v11h11v-11z M39.5,39.5h5v5h-5z M57,33h18v18h-18z M60.5,36.5v11h11v-11z M63.5,39.5h5v5h-5z M33,57h18v18h-18z M36.5,60.5v11h11v-11z M39.5,63.5h5v5h-5z" />
+    <!-- Checkered corner -->
+    <path
+        android:fillColor="#D0BCFF"
+        android:pathData="M57,57h6v6h-6z M69,57h6v6h-6z M63,63h6v6h-6z M57,69h6v6h-6z M69,69h6v6h-6z" />
+</vector>
