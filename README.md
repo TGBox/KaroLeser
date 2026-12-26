@@ -8,10 +8,9 @@ Ein werbefreier, einfach zu bedienender QR-Code-Scanner für Android.
 - Zeigt den vollständigen Inhalt an und bei Links, zu welcher Seite sie wirklich führen, bevor etwas geöffnet wird
 - Inhalte öffnen, kopieren oder teilen
 - Liest QR-Codes auch aus gespeicherten Bildern, ohne Zugriff auf die übrige Galerie
+- Erstellt einfache QR-Codes aus Text oder Links und teilt sie als Bild
 - Taschenlampe, Zoom per Fingergeste
 - Keine Werbung, kein Tracking, keine Internetberechtigung
-
-Geplant: einfache QR-Codes erstellen.
 
 ## Übersicht & Konfiguration
 
@@ -21,7 +20,7 @@ Geplant: einfache QR-Codes erstellen.
 - **Dependency Injection:** `hilt`
 - **Lokale Datenbank (Room):** Deaktiviert
 - **Networking (Retrofit + Serialization):** Deaktiviert
-- **Kamera & Erkennung:** CameraX und ZXing-C++ (läuft vollständig auf dem Gerät)
+- **Kamera & Erkennung:** CameraX und ZXing-C++, Erstellung mit ZXing (läuft vollständig auf dem Gerät)
 - **Tests:** Unit- & Compose UI-Tests
 - **Autor:** Daniel Rösch (daniel.roesch91@gmail.com)
 
@@ -36,8 +35,9 @@ KaroLeser/
 │       │   ├── AndroidManifest.xml
 │       │   ├── java/io/github/tgbox/karoleser/
 │       │   │   ├── MainActivity.kt
+│       │   │   ├── creator/ (QR-Codes erzeugen)
 │       │   │   ├── scanner/ (QR-Erkennung und Einordnung der Inhalte)
-│       │   │   └── ui/ (scanner/, navigation/, theme/)
+│       │   │   └── ui/ (scanner/, creator/, navigation/, theme/)
 │       │   └── res/
 │       ├── test/ (Unit-Tests)
 │       └── androidTest/ (Erkennungs- und Oberflächentests)

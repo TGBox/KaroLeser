@@ -8,12 +8,14 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.FlashlightOff
 import androidx.compose.material.icons.filled.FlashlightOn
 import androidx.compose.material.icons.filled.PhotoLibrary
@@ -21,6 +23,7 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.FilledIconToggleButton
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -38,6 +41,7 @@ import io.github.tgbox.karoleser.ui.theme.KaroLeserTheme
 
 /**
  * Full-screen camera with a viewfinder, a short hint and buttons for the torch and picking an image.
+ * Creating codes is a side feature, so its button is smaller and sits at the edge.
  *
  * @param camera slot for the live camera image, so the screen can be shown without a camera.
  */
@@ -47,6 +51,7 @@ fun ScannerScreen(
     hasTorch: Boolean,
     onTorchChange: (Boolean) -> Unit,
     onPickImage: () -> Unit,
+    onCreateCode: () -> Unit,
     modifier: Modifier = Modifier,
     camera: @Composable (Modifier) -> Unit,
 ) {
@@ -76,6 +81,14 @@ fun ScannerScreen(
                     TorchButton(isOn = uiState.isTorchOn, onChange = onTorchChange)
                 }
                 PickImageButton(isEnabled = uiState.isScanning, onClick = onPickImage)
+            }
+            Box(
+                modifier = Modifier
+                    .align(Alignment.BottomEnd)
+                    .height(64.dp),
+                contentAlignment = Alignment.Center,
+            ) {
+                CreateCodeButton(onClick = onCreateCode)
             }
         }
     }
@@ -146,10 +159,27 @@ private fun PickImageButton(
     }
 }
 
+@Composable
+private fun CreateCodeButton(onClick: () -> Unit, modifier: Modifier = Modifier) {
+    IconButton(
+        onClick = onClick,
+        colors = IconButtonDefaults.iconButtonColors(
+            containerColor = Color.Black.copy(alpha = 0.6f),
+            contentColor = Color.White,
+        ),
+        modifier = modifier,
+    ) {
+        Icon(
+            imageVector = Icons.Default.Add,
+            contentDescription = stringResource(R.string.create_title),
+        )
+    }
+}
+
 @Preview
 @Composable
 private fun ScannerScreenPreview() {
     KaroLeserTheme {
-        ScannerScreen(uiState = ScannerUiState(), hasTorch = true, onTorchChange = {}, onPickImage = {}) {}
+        ScannerScreen(uiState = ScannerUiState(), hasTorch = true, onTorchChange = {}, onPickImage = {}, onCreateCode = {}) {}
     }
 }

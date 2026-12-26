@@ -34,7 +34,10 @@ import io.github.tgbox.karoleser.R
  * Connects the scanner UI to its ViewModel, the camera and the camera permission.
  */
 @Composable
-fun ScannerRoute(viewModel: ScannerViewModel = hiltViewModel()) {
+fun ScannerRoute(
+    onCreateCode: () -> Unit,
+    viewModel: ScannerViewModel = hiltViewModel(),
+) {
     val context = LocalContext.current
     val activity = LocalActivity.current
     var hasPermission by remember { mutableStateOf(context.hasCameraPermission()) }
@@ -55,7 +58,7 @@ fun ScannerRoute(viewModel: ScannerViewModel = hiltViewModel()) {
     }
 
     if (hasPermission) {
-        ScannerContent(viewModel)
+        ScannerContent(viewModel, onCreateCode)
     } else {
         CameraPermissionScreen(
             mustUseSettings = mustUseSettings,
@@ -66,7 +69,7 @@ fun ScannerRoute(viewModel: ScannerViewModel = hiltViewModel()) {
 }
 
 @Composable
-private fun ScannerContent(viewModel: ScannerViewModel) {
+private fun ScannerContent(viewModel: ScannerViewModel, onCreateCode: () -> Unit) {
     val context = LocalContext.current
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val hasTorch = remember {
@@ -101,6 +104,7 @@ private fun ScannerContent(viewModel: ScannerViewModel) {
         onPickImage = {
             imagePicker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
         },
+        onCreateCode = onCreateCode,
     ) { cameraModifier ->
         CameraPreview(
             isScanning = uiState.isScanning,
