@@ -20,8 +20,20 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
+    // The signing key never lives in the repository. Without these variables, the release stays unsigned.
+    val keystorePath = providers.environmentVariable("KAROLESER_KEYSTORE_FILE").orNull
+    if (keystorePath != null) {
+        signingConfigs.create("release") {
+            storeFile = file(keystorePath)
+            storePassword = providers.environmentVariable("KAROLESER_KEYSTORE_PASSWORD").get()
+            keyAlias = providers.environmentVariable("KAROLESER_KEY_ALIAS").get()
+            keyPassword = providers.environmentVariable("KAROLESER_KEYSTORE_PASSWORD").get()
+        }
+    }
+
     buildTypes {
         release {
+            signingConfig = signingConfigs.findByName("release")
             isMinifyEnabled = true
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
