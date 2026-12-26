@@ -2,7 +2,9 @@ package io.github.tgbox.karoleser.ui.scanner
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -14,8 +16,12 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.FlashlightOff
 import androidx.compose.material.icons.filled.FlashlightOn
+import androidx.compose.material.icons.filled.PhotoLibrary
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.FilledIconToggleButton
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -31,7 +37,7 @@ import io.github.tgbox.karoleser.R
 import io.github.tgbox.karoleser.ui.theme.KaroLeserTheme
 
 /**
- * Full-screen camera with a viewfinder, a short hint and the torch button.
+ * Full-screen camera with a viewfinder, a short hint and buttons for the torch and picking an image.
  *
  * @param camera slot for the live camera image, so the screen can be shown without a camera.
  */
@@ -40,6 +46,7 @@ fun ScannerScreen(
     uiState: ScannerUiState,
     hasTorch: Boolean,
     onTorchChange: (Boolean) -> Unit,
+    onPickImage: () -> Unit,
     modifier: Modifier = Modifier,
     camera: @Composable (Modifier) -> Unit,
 ) {
@@ -57,13 +64,18 @@ fun ScannerScreen(
             } else {
                 Hint(text = stringResource(R.string.scan_hint), modifier = Modifier.align(Alignment.TopCenter))
                 Viewfinder(modifier = Modifier.align(Alignment.Center))
-                if (hasTorch) {
-                    TorchButton(
-                        isOn = uiState.isTorchOn,
-                        onChange = onTorchChange,
-                        modifier = Modifier.align(Alignment.BottomCenter),
-                    )
+            }
+            if (uiState.isReadingImage) {
+                CircularProgressIndicator(modifier = Modifier.align(Alignment.Center))
+            }
+            Row(
+                modifier = Modifier.align(Alignment.BottomCenter),
+                horizontalArrangement = Arrangement.spacedBy(32.dp),
+            ) {
+                if (hasTorch && !uiState.hasCameraError) {
+                    TorchButton(isOn = uiState.isTorchOn, onChange = onTorchChange)
                 }
+                PickImageButton(isEnabled = uiState.isScanning, onClick = onPickImage)
             }
         }
     }
@@ -111,10 +123,33 @@ private fun TorchButton(
     }
 }
 
+@Composable
+private fun PickImageButton(
+    isEnabled: Boolean,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    FilledIconButton(
+        onClick = onClick,
+        enabled = isEnabled,
+        // Same look as the torch button while that is off.
+        colors = IconButtonDefaults.filledIconButtonColors(
+            containerColor = MaterialTheme.colorScheme.surfaceContainerHighest,
+            contentColor = MaterialTheme.colorScheme.primary,
+        ),
+        modifier = modifier.size(64.dp),
+    ) {
+        Icon(
+            imageVector = Icons.Default.PhotoLibrary,
+            contentDescription = stringResource(R.string.pick_image),
+        )
+    }
+}
+
 @Preview
 @Composable
 private fun ScannerScreenPreview() {
     KaroLeserTheme {
-        ScannerScreen(uiState = ScannerUiState(), hasTorch = true, onTorchChange = {}) {}
+        ScannerScreen(uiState = ScannerUiState(), hasTorch = true, onTorchChange = {}, onPickImage = {}) {}
     }
 }

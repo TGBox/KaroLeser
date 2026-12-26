@@ -7,10 +7,11 @@ Ein werbefreier, einfach zu bedienender QR-Code-Scanner für Android.
 - Startet direkt mit der Kamera und erkennt QR-Codes automatisch, auch ohne Internet
 - Zeigt den vollständigen Inhalt an und bei Links, zu welcher Seite sie wirklich führen, bevor etwas geöffnet wird
 - Inhalte öffnen, kopieren oder teilen
+- Liest QR-Codes auch aus gespeicherten Bildern, ohne Zugriff auf die übrige Galerie
 - Taschenlampe, Zoom per Fingergeste
 - Keine Werbung, kein Tracking, keine Internetberechtigung
 
-Geplant: QR-Codes aus Bildern lesen und einfache QR-Codes erstellen.
+Geplant: einfache QR-Codes erstellen.
 
 ## Übersicht & Konfiguration
 

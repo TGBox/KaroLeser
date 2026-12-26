@@ -7,6 +7,8 @@ import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.SystemClock
 import android.provider.Settings
+import android.widget.Toast
+import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.compose.LocalActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -26,6 +28,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.LifecycleStartEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import io.github.tgbox.karoleser.R
 
 /**
  * Connects the scanner UI to its ViewModel, the camera and the camera permission.
@@ -75,13 +78,32 @@ private fun ScannerContent(viewModel: ScannerViewModel) {
         onStopOrDispose { viewModel.onTorchChange(false) }
     }
 
+    // The system picker only hands over the chosen image, so no storage permission is needed.
+    val imagePicker = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
+        uri?.let { viewModel.onImagePicked(it.toString()) }
+    }
+
+    uiState.imageError?.let { error ->
+        LaunchedEffect(error) {
+            val message = when (error) {
+                ImageError.NO_CODE_FOUND -> R.string.image_without_code
+                ImageError.NOT_READABLE -> R.string.image_not_readable
+            }
+            Toast.makeText(context, message, Toast.LENGTH_LONG).show()
+            viewModel.onImageErrorShown()
+        }
+    }
+
     ScannerScreen(
         uiState = uiState,
         hasTorch = hasTorch,
         onTorchChange = viewModel::onTorchChange,
+        onPickImage = {
+            imagePicker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+        },
     ) { cameraModifier ->
         CameraPreview(
-            isScanning = uiState.result == null,
+            isScanning = uiState.isScanning,
             isTorchOn = uiState.isTorchOn,
             onCodeScanned = { viewModel.onCodeScanned(it, SystemClock.elapsedRealtime()) },
             onCameraError = viewModel::onCameraError,

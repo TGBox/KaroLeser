@@ -50,20 +50,22 @@ class ScannerUiTest {
     }
 
     @Test
-    fun torchButton_reportsChange() {
+    fun cameraScreen_reportsTorchAndImageButton() {
         composeTestRule.setContent {
             KaroLeserTheme {
                 ScannerScreen(
                     uiState = ScannerUiState(),
                     hasTorch = true,
                     onTorchChange = { clicks += "torch $it" },
+                    onPickImage = { clicks += "pick image" },
                 ) {}
             }
         }
 
         composeTestRule.onNodeWithContentDescription("Taschenlampe").performClick()
+        composeTestRule.onNodeWithContentDescription("QR-Code aus Bild lesen").performClick()
 
-        assertEquals(listOf("torch true"), clicks)
+        assertEquals(listOf("torch true", "pick image"), clicks)
     }
 
     private fun showResult(text: String) {

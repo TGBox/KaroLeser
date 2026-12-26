@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.10.0
+
+- 2026-12-26 (1d55111): feat(scanner): pick an image to scan from the camera view
+
 ## SemVer v0.9.0
 
-- 2026-12-26 (446ac3a): feat(scanner): handle picked images in scanner state
+- 2026-12-26 (34f1308): feat(scanner): handle picked images in scanner state
 
 ## SemVer v0.8.0
 
