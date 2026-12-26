@@ -6,7 +6,7 @@ Eine Android App um QR-Codes zu lesen und zu erstellen.
 
 - **Application-ID / Package:** `com.example.karoleser`
 - **Architektur:** `navigation_mvvm` (MVVM + `StateFlow`)
-- **Min SDK:** API 26 | **Target / Compile SDK:** API 35
+- **Min SDK:** API 26 | **Target / Compile SDK:** API 36
 - **Dependency Injection:** `hilt`
 - **Lokale Datenbank (Room):** Deaktiviert
 - **Networking (Retrofit + Serialization):** Deaktiviert
@@ -42,7 +42,7 @@ KaroLeser/
 2. **Gradle Wrapper erzeugen (optional für CLI-Builds):**
 
    ```bash
-   gradle wrapper --gradle-version 8.11.1
+   gradle wrapper --gradle-version 8.14.9
    ```
 
 3. **Wichtige Gradle-Befehle:**
