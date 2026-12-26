@@ -2,7 +2,8 @@
 
 ## SemVer v0.7.0
 
-- 2026-12-26 (c6e8bca): feat(result): show, open, copy and share scanned content
+- 2026-12-26 (ddae65d): test(scanner): cover result actions and torch button
+- 2026-12-26 (4d275c5): feat(result): show, open, copy and share scanned content
 
 ## SemVer v0.6.0
 
