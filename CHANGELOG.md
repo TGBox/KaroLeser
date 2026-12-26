@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.4.0
+
+- 2026-12-26 (5d950e4): feat(scanner): decode QR codes offline with ZXing-C++
+
 ## SemVer v0.3.0
 
-- 2026-12-26 (fe212dc): feat(scanner): add scanner state handling
+- 2026-12-26 (a515d32): feat(scanner): add scanner state handling
 
 ## SemVer v0.2.0
 
