@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.2.0
+
+- 2026-12-26 (39933bd): feat(scanner): classify scanned content safely
+
 ## SemVer v0.1.0
 
-- 2026-12-26 (ee1b42e): style: add adaptive launcher icon
+- 2026-12-26 (1b1397a): style: add adaptive launcher icon
 - 2026-12-26 (f01497f): style: use a dark theme that suits the camera view
 - 2026-12-26 (1400f4f): refactor: remove sample content from scaffold
 - 2026-12-26 (a9464ea): refactor: rename application id to io.github.tgbox.karoleser
