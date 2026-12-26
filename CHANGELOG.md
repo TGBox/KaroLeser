@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.9.0
+
+- 2026-12-26 (446ac3a): feat(scanner): handle picked images in scanner state
+
 ## SemVer v0.8.0
 
-- 2026-12-26 (7d376cc): feat(scanner): read QR codes from image files
+- 2026-12-26 (7ef3db6): feat(scanner): read QR codes from image files
 
 ## SemVer v0.7.1
 
