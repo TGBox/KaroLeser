@@ -1,50 +1,26 @@
 package io.github.tgbox.karoleser.ui.navigation
 
-import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import io.github.tgbox.karoleser.ui.screens.DetailScreen
-import io.github.tgbox.karoleser.ui.screens.HomeScreen
-import io.github.tgbox.karoleser.ui.MainViewModel
+import io.github.tgbox.karoleser.ui.scanner.ScannerScreen
 
 private object AppRoutes {
-    const val HOME = "home"
-    const val DETAILS = "details"
+    const val SCANNER = "scanner"
 }
 
 /**
- * Top-level Compose Navigation graph for Home and Detail screens.
+ * Top-level Compose Navigation graph. The app starts directly in the scanner.
  */
 @Composable
-fun AppNavHost(
-    viewModel: MainViewModel = hiltViewModel(),
-) {
-    val navController = rememberNavController()
-    val uiState by viewModel.uiState.collectAsStateWithLifecycle()
-
+fun AppNavHost() {
     NavHost(
-        navController = navController,
-        startDestination = AppRoutes.HOME,
+        navController = rememberNavController(),
+        startDestination = AppRoutes.SCANNER,
     ) {
-        composable(AppRoutes.HOME) {
-            HomeScreen(
-                uiState = uiState,
-                onIncrementClick = viewModel::incrementCounter,
-                onAddItemClick = viewModel::addItem,
-                onRefreshClick = viewModel::refresh,
-                onNavigateToDetails = { navController.navigate(AppRoutes.DETAILS) },
-            )
-        }
-        composable(AppRoutes.DETAILS) {
-            DetailScreen(
-                counter = uiState.counter,
-                itemCount = uiState.items.size,
-                onBackClick = { navController.popBackStack() },
-            )
+        composable(AppRoutes.SCANNER) {
+            ScannerScreen()
         }
     }
 }
