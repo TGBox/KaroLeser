@@ -1,10 +1,14 @@
 package io.github.tgbox.karoleser.ui.theme
 
+import android.content.res.Configuration
 import android.os.Build
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.remember
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 
 private val DarkColorScheme = darkColorScheme(
@@ -26,9 +30,19 @@ fun KaroLeserTheme(content: @Composable () -> Unit) {
         DarkColorScheme
     }
 
-    MaterialTheme(
-        colorScheme = colorScheme,
-        typography = Typography,
-        content = content,
-    )
+    // Bottom sheets pick their system bar icons by night mode, so report night mode here as well.
+    val configuration = LocalConfiguration.current
+    val nightConfiguration = remember(configuration) {
+        Configuration(configuration).apply {
+            uiMode = (uiMode and Configuration.UI_MODE_NIGHT_MASK.inv()) or Configuration.UI_MODE_NIGHT_YES
+        }
+    }
+
+    CompositionLocalProvider(LocalConfiguration provides nightConfiguration) {
+        MaterialTheme(
+            colorScheme = colorScheme,
+            typography = Typography,
+            content = content,
+        )
+    }
 }
